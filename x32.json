@@ -1,0 +1,38 @@
+{
+  "name": "Behringer/Midas X32-M32",
+  "port": 10023,
+  "cmds": [
+    {
+      "group": "Channel",
+      "name": "Channel on/off",
+      "addr": "/ch/{ch}/mix/on",
+      "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 32 } },
+          "default": "{n}", "in_addr": true, "chan": true, "width": 2 },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ]
+    },
+    {
+      "group": "Channel",
+      "name": "Send to bus on/off",
+      "addr": "/ch/{ch}/mix/{bus}/on",
+      "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 32 } },
+          "default": "{n}", "in_addr": true, "chan": true, "width": 2 },
+        { "key": "bus", "label": "Bus", "kind": { "Int": { "min": 1, "max": 16 } },
+          "default": "1", "in_addr": true, "width": 2 },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ]
+    },
+    {
+      "group": "Fader",
+      "name": "Fader level",
+      "addr": "/ch/{ch}/mix/fader",
+      "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 32 } },
+          "default": "{n}", "in_addr": true, "chan": true, "width": 2 },
+        { "key": "v", "label": "Level 0-1", "kind": { "Float": { "min": 0.0, "max": 1.0 } }, "default": "0.75" }
+      ]
+    }
+  ]
+}

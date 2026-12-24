@@ -1,0 +1,646 @@
+[
+  {
+    "name": "Yamaha DM7/DM5",
+    "port": 49900,
+    "cmds": [
+      { "group": "Scene", "name": "Recall scene", "addr": "/yosc:req/ssrecallt_ex", "params": [
+        { "key": "list", "label": "Scene list", "kind": { "Choice": { "options": ["scene_a", "scene_b"] } }, "default": "scene_a" },
+        { "key": "v", "label": "Scene x.xx (1.00-499.99)", "kind": "Text", "default": "1.00" }
+      ] },
+      { "group": "Scene", "name": "Scene next/previous", "addr": "/yosc:req/event", "params": [
+        { "key": "action", "label": "Direction", "kind": { "Choice": { "options": ["MIXER:Lib/Scene/RecallInc", "MIXER:Lib/Scene/RecallDec"] } }, "default": "MIXER:Lib/Scene/RecallInc" },
+        { "key": "list", "label": "Scene list", "kind": { "Choice": { "options": ["scene_a", "scene_b"] } }, "default": "scene_a" }
+      ] },
+
+      { "group": "Input", "name": "Ch on/off", "addr": "/yosc:req/set/MIXER:Current/InCh/Fader/On/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Input", "name": "Fader level", "addr": "/yosc:req/set/MIXER:Current/InCh/Fader/Level/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Level x100dB (-32768=-inf)", "kind": { "Int": { "min": -32768, "max": 1000 } }, "default": "0" }
+      ] },
+      { "group": "Input", "name": "To stereo pan", "addr": "/yosc:req/set/MIXER:Current/InCh/ToSt/Pan/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Pan L63..R63", "kind": { "Int": { "min": -63, "max": 63 } }, "default": "0" }
+      ] },
+      { "group": "Input", "name": "To stereo on/off", "addr": "/yosc:req/set/MIXER:Current/InCh/ToSt/On/{ch}/{st}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "st", "label": "Stereo bus", "kind": { "Int": { "min": 1, "max": 4 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Input", "name": "HA gain", "addr": "/yosc:req/set/MIXER:Current/InCh/Port/HA/Gain/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Gain x100dB", "kind": { "Int": { "min": -600, "max": 6600 } }, "default": "0" }
+      ] },
+      { "group": "Input", "name": "Digital gain", "addr": "/yosc:req/set/MIXER:Current/InCh/DigitalGain/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Gain x100dB", "kind": { "Int": { "min": -9600, "max": 2400 } }, "default": "0" }
+      ] },
+      { "group": "Input", "name": "Phase", "addr": "/yosc:req/set/MIXER:Current/InCh/Phase/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "0" }
+      ] },
+      { "group": "Input", "name": "Ch name", "addr": "/yosc:req/set/MIXER:Current/InCh/Label/Name/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Name (8 chars max)", "kind": "Text", "default": "" }
+      ] },
+      { "group": "Input", "name": "Ch color", "addr": "/yosc:req/set/MIXER:Current/InCh/Label/Color/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Color", "kind": { "Choice": { "options": ["Blue", "Green", "Orange", "Pink", "Purple", "Red", "SkyBlue", "Yellow", "Cyan", "Magenta", "Off"] } }, "default": "Off" }
+      ] },
+      { "group": "Input", "name": "Ch icon", "addr": "/yosc:req/set/MIXER:Current/InCh/Label/Icon/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Icon", "kind": { "Choice": { "options": ["Kick", "Snare", "Hi-Hat", "TomTom", "FloorTom", "Cymbal", "Drumkit", "Perc.", "Mallets", "A.Bass", "E.Bass", "BassAmp", "A.Guitar", "E.Guitar", "GuitarAmp", "Trumpet", "Trombone", "Saxophone", "Flute", "Strings", "Piano", "Organ", "Keyboard", "Male", "Female", "Choir", "DynamicMic", "CondenserMic", "InstMic", "WirelessMic", "Headset", "SpeechMic", "DirectBox", "Foh", "Speaker", "SubWoofer", "Wedge", "In-Ear", "Monitor", "Effect", "Processor", "Media1", "Media2", "Media3", "Video", "Mixer", "PC", "Audience", "ArrowLeft", "ArrowRight", "Exclamation", "Smile", "Money", "Star1", "Star2", "Blank"] } }, "default": "Blank" }
+      ] },
+      { "group": "Input", "name": "HPF on/off", "addr": "/yosc:req/set/MIXER:Current/InCh/HPF/On/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Input", "name": "HPF freq", "addr": "/yosc:req/set/MIXER:Current/InCh/HPF/Freq/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Freq x10Hz (20-20k)", "kind": { "Int": { "min": 200, "max": 200000 } }, "default": "1000" }
+      ] },
+      { "group": "Input", "name": "HPF slope", "addr": "/yosc:req/set/MIXER:Current/InCh/HPF/Slope/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Slope dB/oct", "kind": { "Int": { "min": 6, "max": 24 } }, "default": "12" }
+      ] },
+      { "group": "Input", "name": "LPF on/off", "addr": "/yosc:req/set/MIXER:Current/InCh/LPF/On/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Input", "name": "LPF freq", "addr": "/yosc:req/set/MIXER:Current/InCh/LPF/Freq/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Freq x10Hz (20-20k)", "kind": { "Int": { "min": 200, "max": 200000 } }, "default": "200000" }
+      ] },
+      { "group": "Input", "name": "LPF slope", "addr": "/yosc:req/set/MIXER:Current/InCh/LPF/Slope/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Slope dB/oct", "kind": { "Int": { "min": 6, "max": 12 } }, "default": "12" }
+      ] },
+      { "group": "Input", "name": "PEQ bank A/B", "addr": "/yosc:req/set/MIXER:Current/InCh/PEQ/BankSelect/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Bank 0=A 1=B", "kind": { "Int": { "min": 0, "max": 1 } }, "default": "0" }
+      ] },
+      { "group": "Input", "name": "PEQ on/off", "addr": "/yosc:req/set/MIXER:Current/InCh/PEQ/On/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Input", "name": "PEQ type", "addr": "/yosc:req/set/MIXER:Current/InCh/PEQ/Type/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Type", "kind": { "Choice": { "options": ["PRECISE", "AGGRESSIVE", "SMOOTH", "LEGACY"] } }, "default": "PRECISE" }
+      ] },
+      { "group": "Input", "name": "PEQ band bypass", "addr": "/yosc:req/set/MIXER:Current/InCh/PEQ/Band/Bypass/{ch}/{band}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "band", "label": "PEQ band", "kind": { "Int": { "min": 1, "max": 4 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Input", "name": "PEQ band freq", "addr": "/yosc:req/set/MIXER:Current/InCh/PEQ/Band/Freq/{ch}/{band}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "band", "label": "PEQ band", "kind": { "Int": { "min": 1, "max": 4 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Freq x10Hz (20-20k)", "kind": { "Int": { "min": 200, "max": 200000 } }, "default": "10000" }
+      ] },
+      { "group": "Input", "name": "PEQ band gain", "addr": "/yosc:req/set/MIXER:Current/InCh/PEQ/Band/Gain/{ch}/{band}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "band", "label": "PEQ band", "kind": { "Int": { "min": 1, "max": 4 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Gain x10dB", "kind": { "Int": { "min": -1800, "max": 1800 } }, "default": "0" }
+      ] },
+      { "group": "Input", "name": "PEQ band Q", "addr": "/yosc:req/set/MIXER:Current/InCh/PEQ/Band/Q/{ch}/{band}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "band", "label": "PEQ band", "kind": { "Int": { "min": 1, "max": 4 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Q x1000 (100=0.1)", "kind": { "Int": { "min": 100, "max": 16000 } }, "default": "700" }
+      ] },
+      { "group": "Input", "name": "PEQ high shelf on/off", "addr": "/yosc:req/set/MIXER:Current/InCh/PEQ/HighShelving/On/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Input", "name": "PEQ low shelf on/off", "addr": "/yosc:req/set/MIXER:Current/InCh/PEQ/LowShelving/On/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Input", "name": "Send to mix level", "addr": "/yosc:req/set/MIXER:Current/InCh/ToMix/Level/{ch}/{mix}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Level x100dB (-32768=-inf)", "kind": { "Int": { "min": -32768, "max": 1000 } }, "default": "0" }
+      ] },
+      { "group": "Input", "name": "Send to mix on/off", "addr": "/yosc:req/set/MIXER:Current/InCh/ToMix/On/{ch}/{mix}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Input", "name": "Send to mix pan", "addr": "/yosc:req/set/MIXER:Current/InCh/ToMix/Pan/{ch}/{mix}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Pan L63..R63", "kind": { "Int": { "min": -63, "max": 63 } }, "default": "0" }
+      ] },
+      { "group": "Input", "name": "Send to mix pre/post", "addr": "/yosc:req/set/MIXER:Current/InCh/ToMix/PrePost/{ch}/{mix}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "0=pre 1=post", "kind": { "Int": { "min": 0, "max": 1 } }, "default": "1" }
+      ] },
+      { "group": "Input", "name": "Send to matrix level", "addr": "/yosc:req/set/MIXER:Current/InCh/ToMtrx/Level/{ch}/{mtrx}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Level x100dB (-32768=-inf)", "kind": { "Int": { "min": -32768, "max": 1000 } }, "default": "0" }
+      ] },
+      { "group": "Input", "name": "Send to matrix on/off", "addr": "/yosc:req/set/MIXER:Current/InCh/ToMtrx/On/{ch}/{mtrx}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Input", "name": "Send to matrix pan", "addr": "/yosc:req/set/MIXER:Current/InCh/ToMtrx/Pan/{ch}/{mtrx}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Pan L63..R63", "kind": { "Int": { "min": -63, "max": 63 } }, "default": "0" }
+      ] },
+      { "group": "Input", "name": "Send to matrix pre/post", "addr": "/yosc:req/set/MIXER:Current/InCh/ToMtrx/PrePost/{ch}/{mtrx}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "0=pre 1=post", "kind": { "Int": { "min": 0, "max": 1 } }, "default": "1" }
+      ] },
+      { "group": "Input", "name": "DCA assign", "addr": "/yosc:req/set/MIXER:Current/InCh/DCA/Assign/{ch}/{dca}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "dca", "label": "DCA", "kind": { "Int": { "min": 1, "max": 24 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "1=assign 0=unassign", "kind": { "Int": { "min": 0, "max": 1 } }, "default": "1" }
+      ] },
+      { "group": "Input", "name": "Patch A/B", "addr": "/yosc:req/set/MIXER:Current/InCh/PatchSelect/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "0=A 1=B", "kind": { "Int": { "min": 0, "max": 1 } }, "default": "0" }
+      ] },
+      { "group": "Input", "name": "5.1 LR pan", "addr": "/yosc:req/set/MIXER:Current/InCh/Surr/LRPan/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Pan L63..R63", "kind": { "Int": { "min": -63, "max": 63 } }, "default": "0" }
+      ] },
+      { "group": "Input", "name": "5.1 FR pan", "addr": "/yosc:req/set/MIXER:Current/InCh/Surr/FRPan/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Pan L63..R63", "kind": { "Int": { "min": -63, "max": 63 } }, "default": "0" }
+      ] },
+      { "group": "Input", "name": "5.1 divergence", "addr": "/yosc:req/set/MIXER:Current/InCh/Surr/Div/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Divergence %", "kind": { "Int": { "min": 0, "max": 100 } }, "default": "0" }
+      ] },
+      { "group": "Input", "name": "5.1 send on/off", "addr": "/yosc:req/set/MIXER:Current/InCh/Surr/{param}/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "param", "label": "5.1 bus", "kind": { "Choice": { "options": ["LOn", "ROn", "COn", "LFEOn", "LsOn", "RsOn"] } }, "default": "LOn", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Input", "name": "5.1 LFE level", "addr": "/yosc:req/set/MIXER:Current/InCh/Surr/LFELevel/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Level x100dB (-32768=-inf)", "kind": { "Int": { "min": -32768, "max": 1000 } }, "default": "0" }
+      ] },
+      { "group": "Input", "name": "Cue on/off", "addr": "/yosc:req/set/MIXER:Current/Cue/InCh/On/{ch}/{ab}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "ab", "label": "Cue A/B", "kind": { "Int": { "min": 1, "max": 2 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Input", "name": "Link group assign", "addr": "/yosc:req/set/MIXER:Current/InputChLink/InCh/Assign/{ch}", "params": [
+        { "key": "ch", "label": "Channel", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "0=none 1..52=A..z", "kind": { "Int": { "min": 0, "max": 52 } }, "default": "0" }
+      ] },
+
+      { "group": "Mix", "name": "Mix on/off", "addr": "/yosc:req/set/MIXER:Current/Mix/Fader/On/{mix}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Mix", "name": "Mix fader level", "addr": "/yosc:req/set/MIXER:Current/Mix/Fader/Level/{mix}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Level x100dB (-32768=-inf)", "kind": { "Int": { "min": -32768, "max": 1000 } }, "default": "0" }
+      ] },
+      { "group": "Mix", "name": "Pan link", "addr": "/yosc:req/set/MIXER:Current/Mix/PanLink/{mix}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Mix", "name": "To stereo pan", "addr": "/yosc:req/set/MIXER:Current/Mix/ToSt/Pan/{mix}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Pan L63..R63", "kind": { "Int": { "min": -63, "max": 63 } }, "default": "0" }
+      ] },
+      { "group": "Mix", "name": "To stereo on/off", "addr": "/yosc:req/set/MIXER:Current/Mix/ToSt/On/{mix}/{st}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "st", "label": "Stereo bus", "kind": { "Int": { "min": 1, "max": 4 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Mix", "name": "Output balance", "addr": "/yosc:req/set/MIXER:Current/Mix/Out/Balance/{mix}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Balance L63..R63", "kind": { "Int": { "min": -63, "max": 63 } }, "default": "0" }
+      ] },
+      { "group": "Mix", "name": "Mix name", "addr": "/yosc:req/set/MIXER:Current/Mix/Label/Name/{mix}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Name (8 chars max)", "kind": "Text", "default": "" }
+      ] },
+      { "group": "Mix", "name": "Mix color", "addr": "/yosc:req/set/MIXER:Current/Mix/Label/Color/{mix}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Color", "kind": { "Choice": { "options": ["Blue", "Green", "Orange", "Pink", "Purple", "Red", "SkyBlue", "Yellow", "Cyan", "Magenta", "Off"] } }, "default": "Off" }
+      ] },
+      { "group": "Mix", "name": "Mix icon", "addr": "/yosc:req/set/MIXER:Current/Mix/Label/Icon/{mix}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Icon", "kind": { "Choice": { "options": ["Kick", "Snare", "Hi-Hat", "TomTom", "FloorTom", "Cymbal", "Drumkit", "Perc.", "Mallets", "A.Bass", "E.Bass", "BassAmp", "A.Guitar", "E.Guitar", "GuitarAmp", "Trumpet", "Trombone", "Saxophone", "Flute", "Strings", "Piano", "Organ", "Keyboard", "Male", "Female", "Choir", "DynamicMic", "CondenserMic", "InstMic", "WirelessMic", "Headset", "SpeechMic", "DirectBox", "Foh", "Speaker", "SubWoofer", "Wedge", "In-Ear", "Monitor", "Effect", "Processor", "Media1", "Media2", "Media3", "Video", "Mixer", "PC", "Audience", "ArrowLeft", "ArrowRight", "Exclamation", "Smile", "Money", "Star1", "Star2", "Blank"] } }, "default": "Blank" }
+      ] },
+      { "group": "Mix", "name": "HPF on/off", "addr": "/yosc:req/set/MIXER:Current/Mix/HPF/On/{mix}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Mix", "name": "HPF freq", "addr": "/yosc:req/set/MIXER:Current/Mix/HPF/Freq/{mix}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Freq x10Hz (20-20k)", "kind": { "Int": { "min": 200, "max": 200000 } }, "default": "1000" }
+      ] },
+      { "group": "Mix", "name": "HPF slope", "addr": "/yosc:req/set/MIXER:Current/Mix/HPF/Slope/{mix}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Slope dB/oct", "kind": { "Int": { "min": 6, "max": 24 } }, "default": "12" }
+      ] },
+      { "group": "Mix", "name": "LPF on/off", "addr": "/yosc:req/set/MIXER:Current/Mix/LPF/On/{mix}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Mix", "name": "LPF freq", "addr": "/yosc:req/set/MIXER:Current/Mix/LPF/Freq/{mix}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Freq x10Hz (20-20k)", "kind": { "Int": { "min": 200, "max": 200000 } }, "default": "200000" }
+      ] },
+      { "group": "Mix", "name": "LPF slope", "addr": "/yosc:req/set/MIXER:Current/Mix/LPF/Slope/{mix}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Slope dB/oct", "kind": { "Int": { "min": 6, "max": 12 } }, "default": "12" }
+      ] },
+      { "group": "Mix", "name": "PEQ bank A/B", "addr": "/yosc:req/set/MIXER:Current/Mix/PEQ/BankSelect/{mix}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Bank 0=A 1=B", "kind": { "Int": { "min": 0, "max": 1 } }, "default": "0" }
+      ] },
+      { "group": "Mix", "name": "PEQ on/off", "addr": "/yosc:req/set/MIXER:Current/Mix/PEQ/On/{mix}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Mix", "name": "PEQ type", "addr": "/yosc:req/set/MIXER:Current/Mix/PEQ/Type/{mix}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Type", "kind": { "Choice": { "options": ["PRECISE", "AGGRESSIVE", "SMOOTH", "LEGACY"] } }, "default": "PRECISE" }
+      ] },
+      { "group": "Mix", "name": "PEQ band bypass", "addr": "/yosc:req/set/MIXER:Current/Mix/PEQ/Band/Bypass/{mix}/{band}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "band", "label": "PEQ band", "kind": { "Int": { "min": 1, "max": 8 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Mix", "name": "PEQ band freq", "addr": "/yosc:req/set/MIXER:Current/Mix/PEQ/Band/Freq/{mix}/{band}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "band", "label": "PEQ band", "kind": { "Int": { "min": 1, "max": 8 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Freq x10Hz (20-20k)", "kind": { "Int": { "min": 200, "max": 200000 } }, "default": "10000" }
+      ] },
+      { "group": "Mix", "name": "PEQ band gain", "addr": "/yosc:req/set/MIXER:Current/Mix/PEQ/Band/Gain/{mix}/{band}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "band", "label": "PEQ band", "kind": { "Int": { "min": 1, "max": 8 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Gain x10dB", "kind": { "Int": { "min": -1800, "max": 1800 } }, "default": "0" }
+      ] },
+      { "group": "Mix", "name": "PEQ band Q", "addr": "/yosc:req/set/MIXER:Current/Mix/PEQ/Band/Q/{mix}/{band}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "band", "label": "PEQ band", "kind": { "Int": { "min": 1, "max": 8 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Q x1000 (100=0.1)", "kind": { "Int": { "min": 100, "max": 16000 } }, "default": "700" }
+      ] },
+      { "group": "Mix", "name": "PEQ high shelf on/off", "addr": "/yosc:req/set/MIXER:Current/Mix/PEQ/HighShelving/On/{mix}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Mix", "name": "PEQ low shelf on/off", "addr": "/yosc:req/set/MIXER:Current/Mix/PEQ/LowShelving/On/{mix}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Mix", "name": "Mix minus (excl. input ch)", "addr": "/yosc:req/set/MIXER:Current/Mix/MixMinus/Owner/InputChannel/{mix}/{ch}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "ch", "label": "Excluded ch", "kind": { "Int": { "min": 1, "max": 120 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Mix", "name": "Send to matrix level", "addr": "/yosc:req/set/MIXER:Current/Mix/ToMtrx/Level/{mix}/{mtrx}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Level x100dB (-32768=-inf)", "kind": { "Int": { "min": -32768, "max": 1000 } }, "default": "0" }
+      ] },
+      { "group": "Mix", "name": "Send to matrix on/off", "addr": "/yosc:req/set/MIXER:Current/Mix/ToMtrx/On/{mix}/{mtrx}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Mix", "name": "Send to matrix pan", "addr": "/yosc:req/set/MIXER:Current/Mix/ToMtrx/Pan/{mix}/{mtrx}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Pan L63..R63", "kind": { "Int": { "min": -63, "max": 63 } }, "default": "0" }
+      ] },
+      { "group": "Mix", "name": "Send to matrix pre/post", "addr": "/yosc:req/set/MIXER:Current/Mix/ToMtrx/PrePost/{mix}/{mtrx}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "0=pre 1=post", "kind": { "Int": { "min": 0, "max": 1 } }, "default": "1" }
+      ] },
+      { "group": "Mix", "name": "DCA assign", "addr": "/yosc:req/set/MIXER:Current/Mix/DCA/Assign/{mix}/{dca}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "dca", "label": "DCA", "kind": { "Int": { "min": 1, "max": 24 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "1=assign 0=unassign", "kind": { "Int": { "min": 0, "max": 1 } }, "default": "1" }
+      ] },
+      { "group": "Mix", "name": "Cue on/off", "addr": "/yosc:req/set/MIXER:Current/Cue/Mix/On/{mix}/{ab}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "ab", "label": "Cue A/B", "kind": { "Int": { "min": 1, "max": 2 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Mix", "name": "Output link assign", "addr": "/yosc:req/set/MIXER:Current/OutputChLink/Mix/Assign/{mix}", "params": [
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "0=none 1..52=A..z", "kind": { "Int": { "min": 0, "max": 52 } }, "default": "0" }
+      ] },
+
+      { "group": "Stereo", "name": "Stereo on/off", "addr": "/yosc:req/set/MIXER:Current/St/Fader/On/{st}", "params": [
+        { "key": "st", "label": "Stereo bus", "kind": { "Int": { "min": 1, "max": 4 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Stereo", "name": "Stereo fader level", "addr": "/yosc:req/set/MIXER:Current/St/Fader/Level/{st}", "params": [
+        { "key": "st", "label": "Stereo bus", "kind": { "Int": { "min": 1, "max": 4 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Level x100dB (-32768=-inf)", "kind": { "Int": { "min": -32768, "max": 1000 } }, "default": "0" }
+      ] },
+      { "group": "Stereo", "name": "Output balance", "addr": "/yosc:req/set/MIXER:Current/St/Out/Balance/{st}", "params": [
+        { "key": "st", "label": "Stereo bus", "kind": { "Int": { "min": 1, "max": 4 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Balance L63..R63", "kind": { "Int": { "min": -63, "max": 63 } }, "default": "0" }
+      ] },
+      { "group": "Stereo", "name": "Stereo name", "addr": "/yosc:req/set/MIXER:Current/St/Label/Name/{st}", "params": [
+        { "key": "st", "label": "Stereo bus", "kind": { "Int": { "min": 1, "max": 4 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Name (8 chars max)", "kind": "Text", "default": "" }
+      ] },
+      { "group": "Stereo", "name": "Stereo color", "addr": "/yosc:req/set/MIXER:Current/St/Label/Color/{st}", "params": [
+        { "key": "st", "label": "Stereo bus", "kind": { "Int": { "min": 1, "max": 4 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Color", "kind": { "Choice": { "options": ["Blue", "Green", "Orange", "Pink", "Purple", "Red", "SkyBlue", "Yellow", "Cyan", "Magenta", "Off"] } }, "default": "Off" }
+      ] },
+      { "group": "Stereo", "name": "Stereo icon", "addr": "/yosc:req/set/MIXER:Current/St/Label/Icon/{st}", "params": [
+        { "key": "st", "label": "Stereo bus", "kind": { "Int": { "min": 1, "max": 4 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Icon", "kind": { "Choice": { "options": ["Kick", "Snare", "Hi-Hat", "TomTom", "FloorTom", "Cymbal", "Drumkit", "Perc.", "Mallets", "A.Bass", "E.Bass", "BassAmp", "A.Guitar", "E.Guitar", "GuitarAmp", "Trumpet", "Trombone", "Saxophone", "Flute", "Strings", "Piano", "Organ", "Keyboard", "Male", "Female", "Choir", "DynamicMic", "CondenserMic", "InstMic", "WirelessMic", "Headset", "SpeechMic", "DirectBox", "Foh", "Speaker", "SubWoofer", "Wedge", "In-Ear", "Monitor", "Effect", "Processor", "Media1", "Media2", "Media3", "Video", "Mixer", "PC", "Audience", "ArrowLeft", "ArrowRight", "Exclamation", "Smile", "Money", "Star1", "Star2", "Blank"] } }, "default": "Blank" }
+      ] },
+      { "group": "Stereo", "name": "Send to matrix level", "addr": "/yosc:req/set/MIXER:Current/St/ToMtrx/Level/{st}/{mtrx}", "params": [
+        { "key": "st", "label": "Stereo bus", "kind": { "Int": { "min": 1, "max": 4 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Level x100dB (-32768=-inf)", "kind": { "Int": { "min": -32768, "max": 1000 } }, "default": "0" }
+      ] },
+      { "group": "Stereo", "name": "Send to matrix on/off", "addr": "/yosc:req/set/MIXER:Current/St/ToMtrx/On/{st}/{mtrx}", "params": [
+        { "key": "st", "label": "Stereo bus", "kind": { "Int": { "min": 1, "max": 4 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Stereo", "name": "Send to matrix pan", "addr": "/yosc:req/set/MIXER:Current/St/ToMtrx/Pan/{st}/{mtrx}", "params": [
+        { "key": "st", "label": "Stereo bus", "kind": { "Int": { "min": 1, "max": 4 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Pan L63..R63", "kind": { "Int": { "min": -63, "max": 63 } }, "default": "0" }
+      ] },
+      { "group": "Stereo", "name": "Send to matrix pre/post", "addr": "/yosc:req/set/MIXER:Current/St/ToMtrx/PrePost/{st}/{mtrx}", "params": [
+        { "key": "st", "label": "Stereo bus", "kind": { "Int": { "min": 1, "max": 4 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "0=pre 1=post", "kind": { "Int": { "min": 0, "max": 1 } }, "default": "1" }
+      ] },
+      { "group": "Stereo", "name": "DCA assign", "addr": "/yosc:req/set/MIXER:Current/St/DCA/Assign/{st}/{dca}", "params": [
+        { "key": "st", "label": "Stereo bus", "kind": { "Int": { "min": 1, "max": 4 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "dca", "label": "DCA", "kind": { "Int": { "min": 1, "max": 24 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "1=assign 0=unassign", "kind": { "Int": { "min": 0, "max": 1 } }, "default": "1" }
+      ] },
+      { "group": "Stereo", "name": "Cue on/off", "addr": "/yosc:req/set/MIXER:Current/Cue/St/On/{st}/{ab}", "params": [
+        { "key": "st", "label": "Stereo bus", "kind": { "Int": { "min": 1, "max": 4 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "ab", "label": "Cue A/B", "kind": { "Int": { "min": 1, "max": 2 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+
+      { "group": "Matrix", "name": "Matrix on/off", "addr": "/yosc:req/set/MIXER:Current/Mtrx/Fader/On/{mtrx}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Matrix", "name": "Matrix fader level", "addr": "/yosc:req/set/MIXER:Current/Mtrx/Fader/Level/{mtrx}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Level x100dB (-32768=-inf)", "kind": { "Int": { "min": -32768, "max": 1000 } }, "default": "0" }
+      ] },
+      { "group": "Matrix", "name": "Matrix name", "addr": "/yosc:req/set/MIXER:Current/Mtrx/Label/Name/{mtrx}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Name (8 chars max)", "kind": "Text", "default": "" }
+      ] },
+      { "group": "Matrix", "name": "Matrix color", "addr": "/yosc:req/set/MIXER:Current/Mtrx/Label/Color/{mtrx}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Color", "kind": { "Choice": { "options": ["Blue", "Green", "Orange", "Pink", "Purple", "Red", "SkyBlue", "Yellow", "Cyan", "Magenta", "Off"] } }, "default": "Off" }
+      ] },
+      { "group": "Matrix", "name": "Matrix icon", "addr": "/yosc:req/set/MIXER:Current/Mtrx/Label/Icon/{mtrx}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Icon", "kind": { "Choice": { "options": ["Kick", "Snare", "Hi-Hat", "TomTom", "FloorTom", "Cymbal", "Drumkit", "Perc.", "Mallets", "A.Bass", "E.Bass", "BassAmp", "A.Guitar", "E.Guitar", "GuitarAmp", "Trumpet", "Trombone", "Saxophone", "Flute", "Strings", "Piano", "Organ", "Keyboard", "Male", "Female", "Choir", "DynamicMic", "CondenserMic", "InstMic", "WirelessMic", "Headset", "SpeechMic", "DirectBox", "Foh", "Speaker", "SubWoofer", "Wedge", "In-Ear", "Monitor", "Effect", "Processor", "Media1", "Media2", "Media3", "Video", "Mixer", "PC", "Audience", "ArrowLeft", "ArrowRight", "Exclamation", "Smile", "Money", "Star1", "Star2", "Blank"] } }, "default": "Blank" }
+      ] },
+      { "group": "Matrix", "name": "HPF on/off", "addr": "/yosc:req/set/MIXER:Current/Mtrx/HPF/On/{mtrx}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Matrix", "name": "HPF freq", "addr": "/yosc:req/set/MIXER:Current/Mtrx/HPF/Freq/{mtrx}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Freq x10Hz (20-20k)", "kind": { "Int": { "min": 200, "max": 200000 } }, "default": "1000" }
+      ] },
+      { "group": "Matrix", "name": "HPF slope", "addr": "/yosc:req/set/MIXER:Current/Mtrx/HPF/Slope/{mtrx}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Slope dB/oct", "kind": { "Int": { "min": 6, "max": 24 } }, "default": "12" }
+      ] },
+      { "group": "Matrix", "name": "LPF on/off", "addr": "/yosc:req/set/MIXER:Current/Mtrx/LPF/On/{mtrx}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Matrix", "name": "LPF freq", "addr": "/yosc:req/set/MIXER:Current/Mtrx/LPF/Freq/{mtrx}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Freq x10Hz (20-20k)", "kind": { "Int": { "min": 200, "max": 200000 } }, "default": "200000" }
+      ] },
+      { "group": "Matrix", "name": "LPF slope", "addr": "/yosc:req/set/MIXER:Current/Mtrx/LPF/Slope/{mtrx}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Slope dB/oct", "kind": { "Int": { "min": 6, "max": 12 } }, "default": "12" }
+      ] },
+      { "group": "Matrix", "name": "PEQ bank A/B", "addr": "/yosc:req/set/MIXER:Current/Mtrx/PEQ/BankSelect/{mtrx}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Bank 0=A 1=B", "kind": { "Int": { "min": 0, "max": 1 } }, "default": "0" }
+      ] },
+      { "group": "Matrix", "name": "PEQ on/off", "addr": "/yosc:req/set/MIXER:Current/Mtrx/PEQ/On/{mtrx}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Matrix", "name": "PEQ type", "addr": "/yosc:req/set/MIXER:Current/Mtrx/PEQ/Type/{mtrx}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Type", "kind": { "Choice": { "options": ["PRECISE", "AGGRESSIVE", "SMOOTH", "LEGACY"] } }, "default": "PRECISE" }
+      ] },
+      { "group": "Matrix", "name": "PEQ band bypass", "addr": "/yosc:req/set/MIXER:Current/Mtrx/PEQ/Band/Bypass/{mtrx}/{band}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "band", "label": "PEQ band", "kind": { "Int": { "min": 1, "max": 8 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Matrix", "name": "PEQ band freq", "addr": "/yosc:req/set/MIXER:Current/Mtrx/PEQ/Band/Freq/{mtrx}/{band}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "band", "label": "PEQ band", "kind": { "Int": { "min": 1, "max": 8 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Freq x10Hz (20-20k)", "kind": { "Int": { "min": 200, "max": 200000 } }, "default": "10000" }
+      ] },
+      { "group": "Matrix", "name": "PEQ band gain", "addr": "/yosc:req/set/MIXER:Current/Mtrx/PEQ/Band/Gain/{mtrx}/{band}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "band", "label": "PEQ band", "kind": { "Int": { "min": 1, "max": 8 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Gain x10dB", "kind": { "Int": { "min": -1800, "max": 1800 } }, "default": "0" }
+      ] },
+      { "group": "Matrix", "name": "PEQ band Q", "addr": "/yosc:req/set/MIXER:Current/Mtrx/PEQ/Band/Q/{mtrx}/{band}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "band", "label": "PEQ band", "kind": { "Int": { "min": 1, "max": 8 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Q x1000 (100=0.1)", "kind": { "Int": { "min": 100, "max": 16000 } }, "default": "700" }
+      ] },
+      { "group": "Matrix", "name": "PEQ high shelf on/off", "addr": "/yosc:req/set/MIXER:Current/Mtrx/PEQ/HighShelving/On/{mtrx}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Matrix", "name": "PEQ low shelf on/off", "addr": "/yosc:req/set/MIXER:Current/Mtrx/PEQ/LowShelving/On/{mtrx}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Matrix", "name": "Pan link", "addr": "/yosc:req/set/MIXER:Current/Mtrx/PanLink/{mtrx}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Matrix", "name": "Output balance", "addr": "/yosc:req/set/MIXER:Current/Mtrx/Out/Balance/{mtrx}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Balance L63..R63", "kind": { "Int": { "min": -63, "max": 63 } }, "default": "0" }
+      ] },
+      { "group": "Matrix", "name": "DCA assign", "addr": "/yosc:req/set/MIXER:Current/Mtrx/DCA/Assign/{mtrx}/{dca}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "dca", "label": "DCA", "kind": { "Int": { "min": 1, "max": 24 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "1=assign 0=unassign", "kind": { "Int": { "min": 0, "max": 1 } }, "default": "1" }
+      ] },
+      { "group": "Matrix", "name": "Cue on/off", "addr": "/yosc:req/set/MIXER:Current/Cue/Mtrx/On/{mtrx}/{ab}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "ab", "label": "Cue A/B", "kind": { "Int": { "min": 1, "max": 2 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Matrix", "name": "Output link assign", "addr": "/yosc:req/set/MIXER:Current/OutputChLink/Mtrx/Assign/{mtrx}", "params": [
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "0=none 1..52=A..z", "kind": { "Int": { "min": 0, "max": 52 } }, "default": "0" }
+      ] },
+
+      { "group": "DCA", "name": "DCA on/off", "addr": "/yosc:req/set/MIXER:Current/DCA/Fader/On/{dca}", "params": [
+        { "key": "dca", "label": "DCA", "kind": { "Int": { "min": 1, "max": 24 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "DCA", "name": "DCA fader level", "addr": "/yosc:req/set/MIXER:Current/DCA/Fader/Level/{dca}", "params": [
+        { "key": "dca", "label": "DCA", "kind": { "Int": { "min": 1, "max": 24 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Level x100dB (-32768=-inf)", "kind": { "Int": { "min": -32768, "max": 1000 } }, "default": "0" }
+      ] },
+      { "group": "DCA", "name": "DCA name", "addr": "/yosc:req/set/MIXER:Current/DCA/Label/Name/{dca}", "params": [
+        { "key": "dca", "label": "DCA", "kind": { "Int": { "min": 1, "max": 24 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Name (8 chars max)", "kind": "Text", "default": "" }
+      ] },
+      { "group": "DCA", "name": "DCA color", "addr": "/yosc:req/set/MIXER:Current/DCA/Label/Color/{dca}", "params": [
+        { "key": "dca", "label": "DCA", "kind": { "Int": { "min": 1, "max": 24 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Color", "kind": { "Choice": { "options": ["Blue", "Green", "Orange", "Pink", "Purple", "Red", "SkyBlue", "Yellow", "Cyan", "Magenta", "Off"] } }, "default": "Off" }
+      ] },
+      { "group": "DCA", "name": "DCA icon", "addr": "/yosc:req/set/MIXER:Current/DCA/Label/Icon/{dca}", "params": [
+        { "key": "dca", "label": "DCA", "kind": { "Int": { "min": 1, "max": 24 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Icon", "kind": { "Choice": { "options": ["Kick", "Snare", "Hi-Hat", "TomTom", "FloorTom", "Cymbal", "Drumkit", "Perc.", "Mallets", "A.Bass", "E.Bass", "BassAmp", "A.Guitar", "E.Guitar", "GuitarAmp", "Trumpet", "Trombone", "Saxophone", "Flute", "Strings", "Piano", "Organ", "Keyboard", "Male", "Female", "Choir", "DynamicMic", "CondenserMic", "InstMic", "WirelessMic", "Headset", "SpeechMic", "DirectBox", "Foh", "Speaker", "SubWoofer", "Wedge", "In-Ear", "Monitor", "Effect", "Processor", "Media1", "Media2", "Media3", "Video", "Mixer", "PC", "Audience", "ArrowLeft", "ArrowRight", "Exclamation", "Smile", "Money", "Star1", "Star2", "Blank"] } }, "default": "Blank" }
+      ] },
+      { "group": "DCA", "name": "Cue on/off", "addr": "/yosc:req/set/MIXER:Current/Cue/DCA/On/{dca}/{ab}", "params": [
+        { "key": "dca", "label": "DCA", "kind": { "Int": { "min": 1, "max": 24 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "ab", "label": "Cue A/B", "kind": { "Int": { "min": 1, "max": 2 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+
+      { "group": "MuteGroup", "name": "Mute group on/off", "addr": "/yosc:req/set/MIXER:Current/MuteGrpCtrl/On/{grp}", "params": [
+        { "key": "grp", "label": "Mute group", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "MuteGroup", "name": "Mute group name", "addr": "/yosc:req/set/MIXER:Current/MuteGrpCtrl/Label/Name/{grp}", "params": [
+        { "key": "grp", "label": "Mute group", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "v", "label": "Name (8 chars max)", "kind": "Text", "default": "" }
+      ] },
+
+      { "group": "InputLink", "name": "Link param on/off", "addr": "/yosc:req/set/MIXER:Current/InputChLink/LinkParams/{param}/{link}", "params": [
+        { "key": "link", "label": "Link group", "kind": { "Int": { "min": 1, "max": 52 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "param", "label": "Param", "kind": { "Choice": { "options": ["EQ", "Insert", "Fader", "ChOn", "ToSt", "DCA", "Mute", "MtrxSend", "MtrxSendOn", "HA", "HPF", "DigitalGain", "DirectOut", "MixSend", "MixSendOn", "Delay", "Dyna1", "Dyna2"] } }, "default": "EQ", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "InputLink", "name": "Link send to mix on/off", "addr": "/yosc:req/set/MIXER:Current/InputChLink/SendParams/ToMix/{link}/{mix}", "params": [
+        { "key": "link", "label": "Link group", "kind": { "Int": { "min": 1, "max": 52 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "mix", "label": "Mix bus", "kind": { "Int": { "min": 1, "max": 48 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "InputLink", "name": "Link send to matrix on/off", "addr": "/yosc:req/set/MIXER:Current/InputChLink/SendParams/ToMtrx/{link}/{mtrx}", "params": [
+        { "key": "link", "label": "Link group", "kind": { "Int": { "min": 1, "max": 52 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+
+      { "group": "OutputLink", "name": "Link param on/off", "addr": "/yosc:req/set/MIXER:Current/OutputChLink/LinkParams/{param}/{link}", "params": [
+        { "key": "link", "label": "Link group", "kind": { "Int": { "min": 1, "max": 52 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "param", "label": "Param", "kind": { "Choice": { "options": ["EQ", "Insert", "Fader", "ChOn", "ToSt", "DCA", "Mute", "MtrxSend", "MtrxSendOn", "Dyna1"] } }, "default": "EQ", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "OutputLink", "name": "Link send to matrix on/off", "addr": "/yosc:req/set/MIXER:Current/OutputChLink/SendParams/ToMtrx/{link}/{mtrx}", "params": [
+        { "key": "link", "label": "Link group", "kind": { "Int": { "min": 1, "max": 52 } }, "default": "{n}", "in_addr": true, "chan": true },
+        { "key": "mtrx", "label": "Matrix", "kind": { "Int": { "min": 1, "max": 12 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+
+      { "group": "Monitor", "name": "5.1 solo mode", "addr": "/yosc:req/set/MIXER:Current/Monitor/Surr/SoloMode", "params": [
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Monitor", "name": "5.1 monitor ch on/off", "addr": "/yosc:req/set/MIXER:Current/Monitor/Surr/{param}", "params": [
+        { "key": "param", "label": "5.1 bus", "kind": { "Choice": { "options": ["LOn", "ROn", "COn", "LFEOn", "LsOn", "RsOn"] } }, "default": "LOn", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Monitor", "name": "5.1 monitor source", "addr": "/yosc:req/set/MIXER:Current/Monitor/Surr/SourceSelect", "params": [
+        { "key": "v", "label": "Source", "kind": { "Choice": { "options": ["Surr A", "Surr B", "Downmix A", "Downmix B", "Ext Surr5.1 1", "Ext Surr5.1 2", "Ext Surr5.1 3", "Ext Surr5.1 4", "Ext St 1", "Ext St 2", "Ext St 3", "Ext St 4", "Define"] } }, "default": "Surr A" }
+      ] },
+      { "group": "Monitor", "name": "Downmix type", "addr": "/yosc:req/set/MIXER:Current/Monitor/DownMix/Type", "params": [
+        { "key": "v", "label": "Type", "kind": { "Choice": { "options": ["Stereo", "Mono"] } }, "default": "Stereo" }
+      ] },
+      { "group": "Monitor", "name": "Downmix route on/off", "addr": "/yosc:req/set/MIXER:Current/Monitor/DownMix/{param}/{ab}", "params": [
+        { "key": "param", "label": "Route", "kind": { "Choice": { "options": ["LToLOn", "RToLOn", "CToLOn", "LFEToLOn", "LsToLOn", "RsToLOn", "LToROn", "RToROn", "CToROn", "LFEToROn", "LsToROn", "RsToROn"] } }, "default": "LToLOn", "in_addr": true },
+        { "key": "ab", "label": "Downmix A/B", "kind": { "Int": { "min": 1, "max": 2 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Monitor", "name": "Downmix level", "addr": "/yosc:req/set/MIXER:Current/Monitor/DownMix/{param}/{ab}", "params": [
+        { "key": "param", "label": "Level", "kind": { "Choice": { "options": ["LToLRLevel", "RToLRLevel", "CToLRLevel", "LFEToLRLevel", "LsToLRLevel", "RsToLRLevel", "MainLevel"] } }, "default": "MainLevel", "in_addr": true },
+        { "key": "ab", "label": "Downmix A/B", "kind": { "Int": { "min": 1, "max": 2 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Level x100dB (-32768=-inf)", "kind": { "Int": { "min": -32768, "max": 0 } }, "default": "0" }
+      ] },
+      { "group": "Monitor", "name": "Monitor on/off", "addr": "/yosc:req/set/MIXER:Current/Monitor/On/{ab}", "params": [
+        { "key": "ab", "label": "Monitor A/B", "kind": { "Int": { "min": 1, "max": 2 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Monitor", "name": "Monitor dimmer on/off", "addr": "/yosc:req/set/MIXER:Current/Monitor/DimmerOn/{ab}", "params": [
+        { "key": "ab", "label": "Dimmer A/B", "kind": { "Int": { "min": 1, "max": 2 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Monitor", "name": "Phones level link", "addr": "/yosc:req/set/MIXER:Current/Monitor/PhonesLevelLink/{ab}", "params": [
+        { "key": "ab", "label": "Monitor A/B", "kind": { "Int": { "min": 1, "max": 2 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Monitor", "name": "Cue interruption", "addr": "/yosc:req/set/MIXER:Current/Monitor/CueInterruption/{ab}", "params": [
+        { "key": "ab", "label": "Monitor A/B", "kind": { "Int": { "min": 1, "max": 2 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Monitor", "name": "Monitor level", "addr": "/yosc:req/set/MIXER:Current/Monitor/Fader/Level/{ab}", "params": [
+        { "key": "ab", "label": "Monitor A/B", "kind": { "Int": { "min": 1, "max": 2 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Level x100dB (-32768=-inf)", "kind": { "Int": { "min": -32768, "max": 0 } }, "default": "0" }
+      ] },
+      { "group": "Monitor", "name": "Monitor stereo source", "addr": "/yosc:req/set/MIXER:Current/Monitor/St/SourceSelect/{ab}", "params": [
+        { "key": "ab", "label": "Monitor A/B", "kind": { "Int": { "min": 1, "max": 2 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Source no. 0-7", "kind": { "Int": { "min": 0, "max": 7 } }, "default": "1" }
+      ] },
+
+      { "group": "Cue", "name": "5.1 cue mode", "addr": "/yosc:req/set/MIXER:Current/Cue/Surr/CueMode", "params": [
+        { "key": "v", "label": "Mode", "kind": { "Choice": { "options": ["LAST", "MIX"] } }, "default": "LAST" }
+      ] },
+      { "group": "Cue", "name": "Cue out on/off", "addr": "/yosc:req/set/MIXER:Current/Cue/Out/On/{ab}", "params": [
+        { "key": "ab", "label": "Cue A/B", "kind": { "Int": { "min": 1, "max": 2 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Cue", "name": "Cue mode", "addr": "/yosc:req/set/MIXER:Current/Cue/CueMode/{ab}", "params": [
+        { "key": "ab", "label": "Cue A/B", "kind": { "Int": { "min": 1, "max": 2 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Mode", "kind": { "Choice": { "options": ["LAST", "MIX"] } }, "default": "LAST" }
+      ] },
+      { "group": "Cue", "name": "Cue input point", "addr": "/yosc:req/set/MIXER:Current/Cue/InCh/Point/{ab}", "params": [
+        { "key": "ab", "label": "Cue A/B", "kind": { "Int": { "min": 1, "max": 2 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Point", "kind": { "Choice": { "options": ["PFL PRE FILTER", "PFL PRE FADER", "AFL", "POST PAN"] } }, "default": "AFL" }
+      ] },
+      { "group": "Cue", "name": "Cue output point", "addr": "/yosc:req/set/MIXER:Current/Cue/OutCh/Point/{ab}", "params": [
+        { "key": "ab", "label": "Cue A/B", "kind": { "Int": { "min": 1, "max": 2 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Point", "kind": { "Choice": { "options": ["PFL", "AFL"] } }, "default": "AFL" }
+      ] },
+      { "group": "Cue", "name": "Cue DCA point", "addr": "/yosc:req/set/MIXER:Current/Cue/DCA/Point/{ab}", "params": [
+        { "key": "ab", "label": "Cue A/B", "kind": { "Int": { "min": 1, "max": 2 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Point", "kind": { "Choice": { "options": ["PRE PAN", "POST PAN"] } }, "default": "POST PAN" }
+      ] },
+      { "group": "Cue", "name": "Cue DCA unity", "addr": "/yosc:req/set/MIXER:Current/Cue/DCA/Unity/{ab}", "params": [
+        { "key": "ab", "label": "Cue A/B", "kind": { "Int": { "min": 1, "max": 2 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Set", "kind": "OnOff", "default": "1" }
+      ] },
+      { "group": "Cue", "name": "Cue out level", "addr": "/yosc:req/set/MIXER:Current/Cue/Out/Level/{ab}", "params": [
+        { "key": "ab", "label": "Cue A/B", "kind": { "Int": { "min": 1, "max": 2 } }, "default": "1", "in_addr": true },
+        { "key": "v", "label": "Level x100dB (-32768=-inf)", "kind": { "Int": { "min": -32768, "max": 0 } }, "default": "0" }
+      ] }
+    ]
+  }
+]
